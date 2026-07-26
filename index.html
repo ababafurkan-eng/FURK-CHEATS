@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FURKİ CHEATS IOS | PANEL</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0d1117;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .modal-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .modal-card h2 {
+      font-size: 18px;
+      letter-spacing: 1px;
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #f0f6fc;
+      text-transform: uppercase;
+    }
+
+    .input-label {
+      display: block;
+      text-align: left;
+      font-size: 13px;
+      color: #8b949e;
+      margin-bottom: 6px;
+    }
+
+    .key-input {
+      width: 100%;
+      padding: 12px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      box-sizing: border-box;
+      outline: none;
+      margin-bottom: 16px;
+    }
+
+    .key-input:focus {
+      border-color: #58a6ff;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px 6px;
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: #30363d;
+      color: #fff;
+    }
+
+    .buy-btn {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid #30363d;
+      color: #8b949e;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .status-text {
+      font-size: 15px;
+      font-weight: bold;
+      color: #58a6ff;
+      margin-top: 10px;
+    }
+
+    .sub-status {
+      font-size: 12px;
+      color: #8b949e;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-card">
+      <h2>FURKİ CHEATS API SUNUCU KEY</h2>
+      
+      <label class="input-label">Etkinleştirme Kodu</label>
+      <input type="text" id="keyInput" class="key-input" placeholder="Key yapıştırın..." />
+
+      <div class="button-group">
+        <button class="btn" onclick="checkKey()">Kontrol Et</button>
+        <button class="btn" onclick="activateKey()">Etkinleştir</button>
+        <button class="btn" onclick="getKeyFree()">Ücretsiz Key Al</button>
+      </div>
+
+      <button class="buy-btn" onclick="buyKey()">Key Satın Al</button>
+
+      <div id="statusMessage" class="status-text">Hazır</div>
+      <div id="activationState" class="sub-status">Etkinleştirilmedi</div>
+    </div>
+  </div>
+
+  <script>
+    // Sabit Şifre
+    const VALID_KEY = "FURKİ CHEATS";
+
+    function checkKey() {
+      const inputKey = document.getElementById("keyInput").value.trim();
+      const statusElement = document.getElementById("statusMessage");
+
+      if (inputKey === VALID_KEY) {
+        statusElement.innerText = "Key Geçerli!";
+        statusElement.style.color = "#4CAF50";
+      } else {
+        statusElement.innerText = "Hatalı Key!";
+        statusElement.style.color = "#F44336";
+      }
+    }
+
+    function activateKey() {
+      const inputKey = document.getElementById("keyInput").value.trim();
+      const activationElement = document.getElementById("activationState");
+
+      if (inputKey === VALID_KEY) {
+        activationElement.innerText = "Başarıyla Etkinleştirildi!";
+        activationElement.style.color = "#4CAF50";
+        
+        setTimeout(() => {
+          document.getElementById("authModal").style.display = "none";
+        }, 1000);
+      } else {
+        alert("Lütfen geçerli şifreyi girin: FURKİ CHEATS");
+      }
+    }
+
+    function getKeyFree() {
+      alert("Ücretsiz Key: FURKİ CHEATS");
+    }
+
+    function buyKey() {
+      alert("Key satın almak için FURKİ CHEATS ile iletişime geçin.");
+    }
+  </script>
+
+</body>
+</html>
